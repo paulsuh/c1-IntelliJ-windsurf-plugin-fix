@@ -3,7 +3,8 @@
 # requires makeself https://github.com/megastep/makeself
 
 CURRENT_DIR=$(pwd)
-TMP_WORK_DIR=$(/usr/bin/mktemp --directory -p ${CURRENT_DIR})
+TMP_WORK_DIR=windsurf_plugin_installer
+/bin/mkdir "$TMP_WORK_DIR"
 cd $TMP_WORK_DIR
 pwd
 
@@ -32,7 +33,15 @@ echo "Downloading Windsurf plugin ${plugin_short_version}"
               "${plugin_url}"
 echo "Finished downloading Windsurf plugin"
 
-/opt/homebrew/bin/makeself "${TMP_WORK_DIR}" \
+# unzip plugin
+# move language server binary into place and chmod
+
+cd "${CURRENT_DIR}"
+/bin/cp setup.sh "${TMP_WORK_DIR}"
+
+/opt/homebrew/bin/makeself \
+    --base64 --notemp \
+    "${TMP_WORK_DIR}" \
     "windsurf-plugin-macos-${plugin_short_version}.sh" \
     "C1 Windsurf plugin self-extracting installer" \
-    echo "done"
+    ./setup.sh
