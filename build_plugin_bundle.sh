@@ -1,6 +1,9 @@
 #!/bin/sh
 
 # requires makeself https://github.com/megastep/makeself
+# this subdir is a magic number -- BE CAREFUL
+# language_server_subdir=69132fbb95b376d50ad6613da008fafe85ededf6
+language_server_subdir=cf8c307cc99dea5c18333f40a003a733bc222597
 
 CURRENT_DIR=$(pwd)
 TMP_WORK_DIR=windsurf_plugin_installer
@@ -33,8 +36,15 @@ echo "Downloading Windsurf plugin ${plugin_short_version}"
               "${plugin_url}"
 echo "Finished downloading Windsurf plugin"
 
-# unzip plugin
+# unzip plugin and remove zip file
+/usr/bin/unzip "codeium-${plugin_short_version}.zip"
+/bin/rm "codeium-${plugin_short_version}.zip"
+
 # move language server binary into place and chmod
+/bin/mkdir "codeium/${language_server_subdir}"
+/bin/mv "language_server_macos_arm-${language_server_short_version}" \
+    "codeium/${language_server_subdir}/language_server_macos_arm"
+/bin/chmod a+x "codeium/${language_server_subdir}/language_server_macos_arm"
 
 cd "${CURRENT_DIR}"
 /bin/cp setup.sh "${TMP_WORK_DIR}"
