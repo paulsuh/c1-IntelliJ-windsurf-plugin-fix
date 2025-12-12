@@ -1,13 +1,14 @@
 #!/bin/zsh
 
+# Use zsh instead of sh for read -q
+
 # Installs the Windsurf plugin for PyCharm after it has been
 # self-extracted from the installer script.
 
 # check if PyCharm is running
 if pgrep -f pycharm > /dev/null; then
   echo "WARNING: PyCharm appears to be running."
-#  while true; do
-  while false; do
+  while true; do
     read -q 'yes_or_no?Quit PyCharm and install the plugin (y) or exit the installer (N)'
     case $yes_or_no in
       y ) osascript -e 'tell application "PyCharm" to quit' > /dev/null
